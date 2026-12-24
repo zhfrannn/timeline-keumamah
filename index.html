@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline penelitian keumamah</title>
+<meta name="claude:search" content="Jadwal penelitian tiga unit produksi dari persiapan sampai sidang, berisi bagan waktu per tahap, kalender, agenda dan daftar alat yang bisa dicentang, serta pemeriksa kestabilan sesi ukur angin. Tampilannya tenang dan nyaman dibuka di HP maupun laptop.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa; --card:#ffffff; --raised:#f4f4f5; --ink:#171717; --ink2:#525252; --muted:#737373; --line:rgba(23,23,23,.09);
+  --accent:#0f6b73; --a:#2f6fb0; --b:#b5651d; --c:#7a4f9e; --work:#8e8e93; --sem:#c4353b; --ok:#15803d; --bad:#dc2626;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141415; --card:#19191b; --raised:#232325; --ink:#ededed; --ink2:#a1a1a6; --muted:#8b8b91; --line:rgba(237,237,237,.09);
+  --accent:#5cc3cb; --a:#6aa8e6; --b:#e39a55; --c:#b48ad8; --work:#77777d; --sem:#ee7378; --ok:#4cc38a; --bad:#e5484d;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141415; --card:#19191b; --raised:#232325; --ink:#ededed; --ink2:#a1a1a6; --muted:#8b8b91; --line:rgba(237,237,237,.09);
+  --accent:#5cc3cb; --a:#6aa8e6; --b:#e39a55; --c:#b48ad8; --work:#77777d; --sem:#ee7378; --ok:#4cc38a; --bad:#e5484d;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans)}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:18px;font-weight:500;line-height:1.35}
+h3{font-size:15px;font-weight:600}
+.meta{color:var(--muted);font-size:13px}
+header p{color:var(--ink2);margin-top:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+
+/* sekarang */
+.card.now{display:grid;grid-template-columns:minmax(0,1fr) 200px;margin:24px 0 16px;padding:0}
+.next{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:20px}
+.next .when b,.goal b{display:block;font:500 32px/1.1 var(--mono);white-space:nowrap}
+.next .when span{display:block;color:var(--accent);font-weight:500;margin-top:4px}
+#nowTitle span{display:block}
+#nowTitle span+span{margin-top:8px}
+#nowRes{margin-top:12px}
+.goal{border-left:1px solid var(--line);padding:20px}
+.goal b{margin:4px 0}
+
+/* tab */
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:8px}
+nav a{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;border:1px solid transparent;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px;transition:background-color .15s,color .15s}
+nav a:hover{background:var(--raised)}
+nav a[aria-current="true"]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none}
+section>h2{margin:8px 0 12px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;font-size:13px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.legend i.res{background:none;border:1.5px solid var(--muted)}
+.legend i.ram{height:3px;background:var(--b)}
+
+/* bagan */
+.g-row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 16px;min-height:32px;align-items:center}
+.g-name{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px}
+.g-name small{font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
+.track{position:relative;align-self:stretch}
+.track .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.bar{position:absolute;top:10px;bottom:10px;border-radius:4px;background:var(--k);min-width:5px}
+.bar.res{background:var(--card);border:1.5px solid var(--muted)}
+.today{position:absolute;top:0;bottom:0;width:1.5px;background:var(--ink)}
+.phase{font-size:13px;font-weight:600;color:var(--ink2);border-top:1px solid var(--line);margin-top:8px;padding:12px 0 4px}
+.months{position:relative;height:24px;font-size:12px;color:var(--muted)}
+.months span{position:absolute;padding-left:4px}
+
+.note{margin-top:16px}
+.note ol{margin:12px 0 0;padding-left:20px;color:var(--ink2)} .note li{margin-bottom:8px;max-width:68ch}
+.note b{color:var(--ink);font-weight:600}
+.note p{margin-top:12px;color:var(--ink2);max-width:68ch}
+
+/* kalender */
+.cals{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cals .card{padding:16px}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
+.month i{font-style:normal;font-size:12px;color:var(--muted)}
+.day{font:400 13px var(--mono);color:var(--ink);background:none;border:1.5px solid transparent;border-radius:8px;aspect-ratio:1;padding:0;position:relative}
+.day.ev{cursor:pointer;background:color-mix(in srgb,var(--k) 20%,transparent)}
+.day.ev.res{background:none;border-color:var(--line)}
+.day.visit{background:var(--k);color:var(--card);font-weight:500}
+.day.red{color:var(--bad)} .day.visit.red{color:var(--card);text-decoration:underline}
+.day.tod{border-color:var(--ink)}
+.day.ram::after{content:"";position:absolute;left:32%;right:32%;bottom:2px;height:2px;background:var(--b)}
+#calNote{margin:0 0 16px}
+#detail{position:sticky;bottom:8px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#detail h3{margin-top:12px;font-weight:500}
+
+/* daftar */
+.group{margin-bottom:12px;padding:16px 20px 4px}
+.group h3{margin-bottom:8px}
+.item{display:grid;grid-template-columns:20px 128px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.item input{width:18px;height:18px;accent-color:var(--accent);margin:2px 0 0}
+.item .d{display:flex;gap:8px;align-items:baseline;font:400 13px var(--mono);color:var(--ink2)}
+.item .d::before{content:"";flex:none;width:8px;height:8px;border-radius:3px;background:var(--k)}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+.meter{height:6px;background:var(--raised);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.meter b{display:block;height:100%;background:var(--accent)}
+
+/* angin: rute titik ukur */
+.route{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.route li{position:relative;padding:0 16px 0 0}
+.route li::before{content:"";position:absolute;left:40px;right:0;top:19px;height:1.5px;background:var(--accent);opacity:.45}
+.route li:last-child::before{display:none}
+.route .pt{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--accent);font:500 14px var(--mono);margin-bottom:12px}
+.route p{color:var(--ink2);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.fields label{font-size:13px;color:var(--ink2)}
+.fields input{width:100%;font:500 20px var(--mono);padding:8px 12px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink)}
+#verdict{font-size:16px;font-weight:500;margin-bottom:8px}
+#sync{margin-top:24px}
+
+@media (max-width:700px){
+  .wrap{padding:24px 16px 48px}
+  h1{font-size:24px}
+  .card.now{grid-template-columns:minmax(0,1fr)}
+  .next{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}
+  .next .when{display:flex;align-items:baseline;gap:12px}
+  .next .when b{font-size:24px}
+  .goal{border-left:0;border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .goal b{font-size:24px;margin:0} .goal span:first-child{flex-basis:100%}
+  nav a{font-size:13px}
+  .card{padding:16px}
+  .g-row{grid-template-columns:minmax(0,1fr);padding:4px 0}
+  .g-row .track{height:16px} .bar{top:4px;bottom:4px}
+  .g-head .g-name{display:none}
+  .item{grid-template-columns:20px minmax(0,1fr);gap:4px 12px}
+  .item .t{grid-column:2}
+  .route{grid-template-columns:minmax(0,1fr);gap:16px}
+  .route li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:0}
+  .route li::before{left:19px;right:auto;top:40px;bottom:-16px;width:1.5px;height:auto}
+  .route .pt{margin:0}
+  .fields{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Penelitian keumamah</h1>
+  <p>Sebaran asap produksi di sekitar hunian, 3 unit, sampai sidang Juni 2027</p>
+</header>
+
+<div class="card now">
+  <div class="next">
+    <div class="when"><b id="nowDate"></b><span id="nowIn"></span></div>
+    <div><h2 id="nowTitle"></h2><p id="nowRes" class="meta"></p></div>
+  </div>
+  <div class="goal"><span class="meta">Seminar hasil, 14 Juni</span><b id="count"></b><span class="meta">hari lagi</span></div>
+</div>
+
+<nav aria-label="Tampilan">
+  <a href="#bagan">Bagan</a><a href="#kalender">Kalender</a><a href="#agenda">Agenda</a><a href="#alat">Alat</a><a href="#angin">Angin</a>
+</nav>
+
+<section id="bagan">
+  <div class="card">
+    <div class="legend" id="legend"></div>
+    <div id="gantt"></div>
+    <p class="meta" style="margin-top:12px">Garis tegak gelap menandai hari ini</p>
+  </div>
+  <div class="card note">
+    <h3>Jangan sampai terlewat</h3>
+    <ol>
+      <li><b>Senin Unit A, Rabu Unit B, Jumat Unit C.</b> Tiap unit sekali seminggu selama 3 minggu, diulang di putaran 2.</li>
+      <li><b>Alat lengkap paling lambat 6 Januari.</b> Putaran 1 harus selesai sebelum Ramadan (perkiraan mulai 8 Februari).</li>
+      <li><b>Lisensi bawaan ANSYS Student berlaku sampai 31 Maret 2027, batas 1 juta sel.</b> Simulasi utama jatuh April sampai Mei, jadi cek perpanjangannya di Maret.</li>
+      <li><b>Anemometer genggam umumnya hanya membaca kecepatan.</b> Bawa kompas dan pita penunjuk angin.</li>
+      <li><b>Tanggal kunjungan mengikuti jadwal produksi.</b> Konfirmasi ke pemilik, lalu geser bila perlu.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="kalender">
+  <h2>Kalender</h2>
+  <div class="legend" id="legend2"></div>
+  <p class="meta" id="calNote">Kotak penuh berarti ke lapangan atau bimbingan. Angka merah berarti libur. Ketuk tanggal berwarna untuk rinciannya.</p>
+  <div class="cals" id="cals"></div>
+  <div class="card" id="detail" aria-live="polite">Ketuk tanggal berwarna untuk melihat kegiatannya</div>
+</section>
+
+<section id="agenda">
+  <h2>Agenda</h2>
+  <span class="meta" id="prog"></span><div class="meter"><b id="bar"></b></div>
+  <div id="list"></div>
+</section>
+
+<section id="alat">
+  <h2>Alat dan urusan sebelum turun lapangan</h2>
+  <div class="card group" id="tools"></div>
+</section>
+
+<section id="angin">
+  <h2>Satu sesi angin, sekitar 46 menit</h2>
+  <div class="card">
+    <ol class="route">
+      <li><span class="pt">P1</span><div><h3>Acuan</h3><p>Sisi datang angin, 10 menit, catat tiap menit</p></div></li>
+      <li><span class="pt">P2</span><div><h3>Ruang antara</h3><p>10 menit sambil rekam video arah asap</p></div></li>
+      <li><span class="pt">P3</span><div><h3>Depan bukaan hunian</h3><p>10 menit</p></div></li>
+      <li><span class="pt">P1</span><div><h3>Kembali ke acuan</h3><p>10 menit untuk cek kestabilan</p></div></li>
+    </ol>
+    <p class="meta">Tinggi alat 1,5 m di semua titik. Pindah antar titik maksimal 2 menit. Ukur saat unit berproduksi dan tidak hujan lebat.</p>
+  </div>
+  <div class="card note">
+    <h3>Cek sesi di lapangan</h3>
+    <div class="fields">
+      <label>P1 awal (m/s)<input id="v1" inputmode="decimal"></label>
+      <label>P1 akhir (m/s)<input id="v2" inputmode="decimal"></label>
+      <label>Arah awal (°)<input id="d1" inputmode="numeric"></label>
+      <label>Arah akhir (°)<input id="d2" inputmode="numeric"></label>
+    </div>
+    <div id="verdict" aria-live="polite">Isi keempat angka</div>
+    <p class="meta">Sesi diterima bila kecepatan P1 berubah paling banyak 20% dan arah bergeser paling banyak 30°</p>
+  </div>
+  <div class="card note">
+    <h3>Isi 3 kunjungan tiap unit, putaran 1</h3>
+    <ol>
+      <li>Minta persetujuan (Lampiran 7), ukur seluruh ruang (Lampiran 2), foto 4 sisi, sesi angin</li>
+      <li>Verifikasi ukuran, sesi angin, wawancara pemilik (Lampiran 1)</li>
+      <li>Sesi angin, wawancara penghuni (Lampiran 6)</li>
+    </ol>
+    <p><b>Putaran 2 (22 Maret sampai 9 April):</b> 3 kunjungan lagi tiap unit, sesi angin dan video. Di kunjungan pertama, cek dulu apakah bangunan berubah.</p>
+  </div>
+</section>
+
+<p class="meta" id="sync">Centang tersimpan di perangkat ini</p>
+</div>
+
+<script>
+const K={prep:["Persiapan","--work"],A:["Unit A","--a"],B:["Unit B","--b"],C:["Unit C","--c"],res:["Jeda","--work"],studio:["Studio dan model","--work"],sim:["Simulasi","--work"],write:["Olah dan tulis","--work"],sem:["Seminar dan sidang","--sem"],bim:["Bimbingan","--accent"]};
+/* tiap baris: nama, jenis, lalu satu atau beberapa rentang */
+const G=[
+["Bimbingan","bim",["2026-12-28"],["2027-01-19"],["2027-02-02"],["2027-03-02"],["2027-04-13"],["2027-05-04"],["2027-05-25"],["2027-06-08"],["2027-06-22"]],
+["Persiapan: izin, datangi 3 unit, alat","prep",["2026-12-28","2027-01-08"]],
+["Putaran 1 Unit A","A",["2027-01-11"],["2027-01-18"],["2027-01-25"]],
+["Putaran 1 Unit B","B",["2027-01-13"],["2027-01-20"],["2027-01-27"]],
+["Putaran 1 Unit C","C",["2027-01-15"],["2027-01-22"],["2027-01-29"]],
+["Gambar dan model 3D","studio",["2027-01-12","2027-01-30"]],
+["Cadangan putaran 1","res",["2027-02-01","2027-02-05"]],
+["SpaceClaim, domain, mesh","studio",["2027-02-08","2027-02-19"]],
+["Jeda","res",["2027-02-22","2027-02-26"]],
+["Coba Fluent dan uji petak awal","sim",["2027-03-01","2027-03-05"]],
+["Libur Idul Fitri dan UTS","res",["2027-03-08","2027-03-19"]],
+["Putaran 2 Unit A","A",["2027-03-22"],["2027-03-29"],["2027-04-05"]],
+["Putaran 2 Unit B","B",["2027-03-24"],["2027-03-31"],["2027-04-07"]],
+["Putaran 2 Unit C","C",["2027-03-27"],["2027-04-02"],["2027-04-09"]],
+["Siapkan geometri skenario","studio",["2027-03-23","2027-04-09"]],
+["Rekap angin, pilih 3 arah","sim",["2027-04-12","2027-04-16"]],
+["Kondisi eksisting, cek video","sim",["2027-04-19","2027-04-23"]],
+["Jeda","res",["2027-04-26","2027-04-30"]],
+["Simulasi skenario dan kepekaan","sim",["2027-05-03","2027-05-14"]],
+["Jeda (Idul Adha, Waisak)","res",["2027-05-17","2027-05-21"]],
+["Susun data dan tulis (2 minggu)","write",["2027-05-24","2027-06-04"]],
+["Revisi draf dan daftar seminar","write",["2027-06-07","2027-06-11"]],
+["Seminar hasil (target)","sem",["2027-06-14","2027-06-18"]],
+["Revisi dan sidang","sem",["2027-06-21","2027-06-30"]]];
+
+/* s = mulai, e = akhir, f = ke lapangan */
+const E=[];
+const one=(d,k,f,t,r)=>E.push({s:d,e:d,k,f,t,r});
+const span=(s,e,k,t,r)=>E.push({s,e,k,f:false,t,r});
+one("2026-12-28","prep",true,"Pagi: bimbingan (surat izin, pinjam alat, etika kunjungan dan wawancara). Siang: datangi 3 unit, minta nomor dan kesediaan","Surat diajukan, 3 nomor pemilik, jadwal produksi");
+one("2026-12-30","prep",false,"Pesan alat yang tidak bisa dipinjam, cetak lampiran, siapkan folder data","Alat dipesan, map lapangan siap");
+one("2027-01-06","prep",false,"Alat lengkap, uji coba satu sesi angin 46 menit","Alat siap");
+const U=["A","B","C"];
+[["2027-01-11","2027-01-13","2027-01-15"],["2027-01-18","2027-01-20","2027-01-22"],["2027-01-25","2027-01-27","2027-01-29"]].forEach((w,n)=>w.forEach((d,i)=>one(d,U[i],true,
+ "Unit "+U[i]+" kunjungan "+(n+1)+": "+["persetujuan, ukur lengkap, foto, sesi angin","verifikasi ukuran, sesi angin, wawancara pemilik","sesi angin, wawancara penghuni"][n],
+ ["Data ukur dan sesi 1","Sesi 2 dan riwayat unit","Sesi 3, putaran 1 tuntas"][n])));
+span("2027-01-12","2027-01-16","studio","Di sela kunjungan: gambar denah, tampak, potongan, 3D awal, catat yang kurang","3D awal 3 unit");
+span("2027-01-18","2027-01-22","studio","Di sela kunjungan: lengkapi dan perbaiki model 3D","3D diperbarui");
+one("2027-01-30","studio",false,"Finalkan model 3D 3 unit, rekap angin, backup","3D final");
+span("2027-02-01","2027-02-05","res","Cadangan: ulang sesi yang batal atau anomali","9 sesi stabil");
+span("2027-02-08","2027-02-19","studio","SpaceClaim, domain, dan mesh 3 unit","Mesh siap");
+span("2027-02-22","2027-02-26","res","Jeda","Istirahat");
+span("2027-03-01","2027-03-05","sim","Coba Fluent dan uji petak awal dengan angin sementara ENE 2,5 m/s","Alur terbukti jalan, waktu per run diketahui");
+span("2027-03-08","2027-03-19","res","Libur Idul Fitri lalu UTS. Sepakati jadwal putaran 2","Jadwal putaran 2");
+[["2027-03-22","2027-03-24","2027-03-27"],["2027-03-29","2027-03-31","2027-04-02"],["2027-04-05","2027-04-07","2027-04-09"]].forEach((w,n)=>w.forEach((d,i)=>one(d,U[i],true,
+ "Unit "+U[i]+" putaran 2, kunjungan "+(n+1)+": "+(n?"sesi angin dan video":"cek perubahan bangunan, sesi angin dan video"),"Sesi "+(n+4))));
+span("2027-03-23","2027-04-09","studio","Di sela kunjungan: siapkan geometri 9 skenario (draf)","Geometri skenario siap");
+span("2027-04-12","2027-04-16","sim","Rekap angin, pilih 3 arah, minta persetujuan (cadangan sesi bila perlu)","Arah dan skenario disetujui");
+span("2027-04-19","2027-04-23","sim","Jalankan 9 kasus eksisting, cocokkan dengan video dan P2/P3","Model lolos pemeriksaan");
+span("2027-04-26","2027-04-30","res","Jeda","18 sesi stabil, istirahat");
+span("2027-05-03","2027-05-14","sim","27 run skenario dan 3 run kepekaan (UAS 10-15 Mei, komputer jalan)","Semua run selesai");
+span("2027-05-17","2027-05-21","res","Jeda: libur Idul Adha dan Waisak","Istirahat");
+span("2027-05-24","2027-06-04","write","Susun data dua minggu dengan bantuan AI: tabel, selisih, kontur, Bab IV dan V","Draf terkirim 4 Juni");
+span("2027-06-07","2027-06-11","write","Revisi dari pembimbing, daftar seminar hasil","Disetujui maju");
+span("2027-06-14","2027-06-18","sem","Seminar hasil","Seminar hasil terlaksana");
+span("2027-06-21","2027-06-25","sem","Revisi seminar hasil","Naskah sidang siap");
+span("2027-06-28","2027-06-30","sem","Sidang","Sidang selesai");
+[["2027-01-19","denah dan data angin minggu pertama"],["2027-02-02","hasil putaran 1 dan model 3D"],["2027-03-02","mesh, hasil coba Fluent, draf skenario"],["2027-04-13","3 arah angin dan skenario (perlu persetujuan)"],["2027-05-04","hasil kondisi eksisting"],["2027-05-25","hasil simulasi lengkap"],["2027-06-08","revisi draf sebelum seminar"],["2027-06-22","revisi seminar hasil"]].forEach(([d,t])=>one(d,"bim",false,"Bimbingan: "+t,"Catatan dosen"));
+E.sort((a,b)=>a.s.localeCompare(b.s));
+
+const T=[
+["map","Map lapangan: Lampiran 1, 2, 3, 4, 6","Lampiran 4 minimal 72 lembar","30 Des"],
+["anemo","Anemometer digital genggam (m/s)","Pinjam lab, kalau tidak bisa beli","6 Jan"],
+["kompas","Kompas","Arah dalam derajat dari utara","6 Jan"],
+["pita","Pita penunjuk arah angin di tongkat","Buat sendiri","6 Jan"],
+["tripod","Tripod atau tongkat setinggi 1,5 m","Pinjam atau beli","6 Jan"],
+["meteran","Meteran 30–50 m dan meteran 5 m","Pinjam lab atau beli","6 Jan"],
+["laser","Laser distance meter (opsional)","Memudahkan ukur tinggi atap","6 Jan"],
+["ir","Termometer inframerah","Suhu permukaan tungku","6 Jan"],
+["kamera","HP atau kamera dan tripod HP","Samakan jam dengan jam pencatatan","6 Jan"],
+["daya","Power bank dan baterai cadangan","","6 Jan"],
+["masker","Masker","Area berasap","6 Jan"],
+["backup","Drive atau flashdisk cadangan","Backup tiap selesai kunjungan","6 Jan"],
+["surat","Surat izin penelitian dari fakultas","Ajukan 28 Des","8 Jan"],
+["setuju","Lembar persetujuan pemilik (Lampiran 7), 3 rangkap","Ditandatangani di kunjungan pertama","11 Jan"],
+["teman","Satu teman pendamping","Pegang meteran dan rekam video","11 Jan"],
+["ansys","ANSYS terpasang di komputer yang dipakai","Cek versi, batas sel, masa berlaku lisensi","5 Feb"]];
+
+const RED=["2026-12-25","2027-01-01","2027-01-05","2027-02-05","2027-02-06","2027-03-08","2027-03-09","2027-03-10","2027-03-11","2027-03-12","2027-03-15","2027-03-25","2027-03-26","2027-05-01","2027-05-06","2027-05-17","2027-05-18","2027-05-19","2027-05-20","2027-06-01","2027-06-06"];
+const $=id=>document.getElementById(id);
+const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=(s,o)=>D(s).toLocaleDateString("id-ID",o||{weekday:"short",day:"numeric",month:"short"});
+const short=s=>fmt(s,{day:"numeric",month:"short"});
+const range=e=>e.s===e.e?fmt(e.s):short(e.s)+" – "+short(e.e);
+const col=k=>"var("+K[k][1]+")";
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const today=iso(new Date());
+
+/* sekarang */
+const cur=E.filter(e=>e.s<=today&&e.e>=today);
+const next=cur.find(e=>e.f)||cur[0]||E.find(e=>e.s>today);
+if(next){
+ const n=days(today,next.s);
+ $("nowDate").textContent=short(next.s);
+ $("nowIn").textContent=n<=0?(next.s===next.e?"Hari ini":"Sedang jalan"):n===1?"Besok":n+" hari lagi";
+ next.t.split(/(?<=\.) (?=Siang:)/).forEach(t=>{const s=document.createElement("span");s.textContent=t;$("nowTitle").append(s)});
+ $("nowRes").textContent="Hasil: "+next.r;
+}else{$("nowTitle").textContent="Semua agenda sudah lewat"}
+$("count").textContent=Math.max(0,days(today,"2027-06-14"));
+
+/* legenda */
+const LEG=[["Unit A","--a"],["Unit B","--b"],["Unit C","--c"],["Bimbingan","--accent"],["Studio, simulasi, tulis","--work"],["Jeda dan libur","--work","res"],["Seminar dan sidang","--sem"]];
+const legend=list=>list.map(([n,v,c])=>'<span><i class="'+(c||"")+'" style="--k:var('+v+')"></i>'+n+'</span>').join("");
+$("legend").innerHTML=legend(LEG);
+$("legend2").innerHTML=legend([...LEG,["Perkiraan Ramadan","--b","ram"]]);
+
+/* bagan */
+const t0=D("2026-12-21"),t1=D("2027-07-05"),pos=d=>(d-t0)/(t1-t0)*100;
+const MONTHS=["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06"].map(m=>m+"-01");
+const grid=MONTHS.map(m=>'<i class="gl" style="left:'+pos(D(m))+'%"></i>').join("");
+const now=pos(D(today)),line=now>=0&&now<=100?'<i class="today" style="left:'+now+'%"></i>':"";
+const PHASE={1:"Persiapan",2:"Putaran 1, ukur di lapangan",7:"Pemodelan",11:"Putaran 2, ukur lagi",15:"Simulasi",20:"Tulis dan ujian"};
+const mon=s=>fmt(s,{month:"short"});
+function when(k,seg){
+ if(k==="bim")return seg.length+" kali";
+ if(seg.length>1){return seg.map(([s],i)=>D(s).getDate()+(i===seg.length-1||mon(seg[i+1][0])!==mon(s)?" "+mon(s):"")).join(", ")}
+ const [s,e=s]=seg[0];
+ return mon(s)===mon(e)?D(s).getDate()+"–"+short(e):short(s)+" – "+short(e);
+}
+let h='<div class="g-row g-head"><div class="g-name"></div><div class="months">'+MONTHS.map(m=>'<span style="left:'+pos(D(m))+'%">'+mon(m)+'</span>').join("")+'</div></div>';
+G.forEach(([n,k,...seg],i)=>{
+ if(PHASE[i])h+='<div class="phase">'+PHASE[i]+'</div>';
+ const bars=seg.map(([s,e=s])=>{const end=D(e);end.setDate(end.getDate()+1);
+  return '<div class="bar '+(k==="res"?"res":"")+'" style="--k:'+col(k)+';left:'+pos(D(s))+'%;width:'+(pos(end)-pos(D(s)))+'%" title="'+range({s,e})+'"></div>'}).join("");
+ h+='<div class="g-row"><div class="g-name"><span>'+n.replace(/^(Putaran \d |Persiapan: i)/,m=>m[1]==="e"?"I":"")+'</span><small>'+when(k,seg)+'</small></div><div class="track">'+grid+line+bars+'</div></div>'});
+$("gantt").innerHTML=h;
+
+/* kalender */
+const byDay={};
+E.forEach(e=>{for(let d=D(e.s);d<=D(e.e);d.setDate(d.getDate()+1)){if(e.s!==e.e&&(d.getDay()===0||d.getDay()===6))continue;(byDay[iso(d)]||=[]).push(e)}});
+const main=a=>a&&(a.find(e=>e.f)||a.find(e=>e.k==="bim")||a[0]);
+let c="";
+for(let i=0;i<7;i++){
+ const first=new Date(2026,11+i,1),len=new Date(2026,12+i,0).getDate();
+ c+='<div class="card"><h3>'+first.toLocaleDateString("id-ID",{month:"long",year:"numeric"})+'</h3><div class="month">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>"<i>"+x+"</i>").join("")+"<span></span>".repeat((first.getDay()+6)%7);
+ for(let n=1;n<=len;n++){
+  const d=new Date(first.getFullYear(),first.getMonth(),n),s=iso(d),e=main(byDay[s]);
+  const cls=["day",e&&"ev",e&&e.k==="res"&&"res",e&&(e.f||e.k==="bim")&&"visit",(RED.includes(s)||d.getDay()===0)&&"red",s===today&&"tod",s>="2027-02-08"&&s<="2027-03-09"&&"ram"].filter(Boolean).join(" ");
+  c+='<button type="button" class="'+cls+'" data-d="'+s+'"'+(e?' style="--k:'+col(e.k)+'" aria-label="'+fmt(s)+": "+e.t+'"':" disabled")+'>'+n+'</button>';
+ }
+ c+="</div></div>";
+}
+$("cals").innerHTML=c;
+$("cals").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const all=byDay[b.dataset.d];if(!all)return;
+ $("detail").innerHTML='<span class="meta">'+fmt(b.dataset.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</span>'+all.map(x=>'<h3>'+x.t+'</h3><span class="meta">'+K[x.k][0]+' · Hasil: '+x.r+'</span>').join("")});
+
+/* centang: tersimpan di perangkat, lalu disinkronkan lewat akun bila tersedia */
+const KEY="keumamah-timeline-v1";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}};
+const row=(id,k,d,t,s)=>'<label class="item'+(done[id]?" done":"")+'" style="--k:'+col(k)+'"><input type="checkbox" id="'+id+'"'+(done[id]?" checked":"")+'><span class="d">'+d+'</span><span class="t">'+t+'<small>'+s+'</small></span></label>';
+let l="",m="";
+E.forEach(e=>{const mm=fmt(e.s,{month:"long",year:"numeric"});if(mm!==m){if(m)l+="</div>";m=mm;l+='<div class="card group"><h3>'+mm+'</h3>'}l+=row("e-"+e.s+"-"+e.k,e.k,range(e),e.t,"Hasil: "+e.r)});
+$("list").innerHTML=l+"</div>";
+$("tools").innerHTML=T.map(t=>row("t-"+t[0],"prep",t[3],t[1],t[2])).join("");
+function progress(){const all=$("list").querySelectorAll("input"),n=[...all].filter(x=>x.checked).length;$("prog").textContent=n+" dari "+all.length+" kegiatan selesai";$("bar").style.width=n/all.length*100+"%"}
+function paint(id){const x=$(id);if(!x||x.type!=="checkbox")return;x.checked=!!done[id];x.closest(".item").classList.toggle("done",x.checked)}
+let store=null,synced=false;const queue={},early=new Set();
+const say=t=>$("sync").textContent=t;
+function push(id){queue[id]=(queue[id]||Promise.resolve()).then(()=>store.doc(id).set({done:!!done[id]})).catch(()=>say("Centang terakhir belum tersinkron, tersimpan di perangkat ini"))}
+document.addEventListener("change",ev=>{const x=ev.target;if(x.type!=="checkbox")return;done[x.id]=x.checked;paint(x.id);keep();progress();if(synced)push(x.id);else early.add(x.id)});
+progress();
+(async()=>{
+ const db=await window.claude?.use?.("db");if(!db)return;
+ store=db.collection("centang");
+ store.onSnapshot(snap=>{
+  snap.docs.forEach(d=>{if(!early.has(d.id)){done[d.id]=!!d.data().done;paint(d.id)}});
+  if(!snap.metadata.fromCache&&!synced){
+   synced=true;
+   const known=new Set(snap.docs.map(d=>d.id));
+   Object.keys(done).forEach(id=>{if(early.has(id)||(done[id]&&!known.has(id)))push(id)});
+   early.clear();
+   say("Centang tersimpan di akun Claude, sama di HP dan laptop");
+  }
+  keep();progress();
+ },()=>say("Sinkron tidak tersedia, centang tersimpan di perangkat ini"));
+})();
+
+/* cek sesi */
+const F=["v1","v2","d1","d2"];
+function check(){
+ const [a,b,x,y]=F.map(i=>parseFloat($(i).value.replace(",",".")));
+ const v=$("verdict");
+ if([a,b,x,y].some(isNaN)||a<=0){v.textContent="Isi keempat angka";v.style.color="";return}
+ const dv=Math.abs(b-a)/a*100,diff=Math.abs(x-y)%360,dd=Math.min(diff,360-diff),ok=dv<=20+1e-9&&dd<=30;
+ v.textContent=(ok?"Stabil, sesi diterima":"Anomali, ulang di hari lain")+" (kecepatan berubah "+dv.toFixed(0)+"%, arah "+dd.toFixed(0)+"°)";
+ v.style.color=ok?"var(--ok)":"var(--bad)";
+}
+F.forEach(i=>$(i).addEventListener("input",check));
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({v:F.map(i=>$(i).value)}));
+const restore=d=>{d?.v?.forEach((x,i)=>$(F[i]).value=x);check()};
+hot?.ready?hot.ready(restore):restore(hot?.data);
+
+/* tab */
+const TABS=["bagan","kalender","agenda","alat","angin"];
+function show(){const h=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"bagan";
+ TABS.forEach(t=>$(t).hidden=t!==h);
+ document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+h))}
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
