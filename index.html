@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timeline penelitian keumamah</title>
-<meta name="claude:search" content="Jadwal penelitian tiga unit produksi dari persiapan sampai sidang, berisi bagan waktu per tahap, kalender, agenda dan daftar alat yang bisa dicentang, serta pemeriksa kestabilan sesi ukur angin. Tampilannya tenang dan nyaman dibuka di HP maupun laptop.">
+<meta name="robots" content="noindex">
+<title>Timeline penelitian</title>
+<meta name="claude:search" content="Jadwal dua penelitian arsitektur yang bisa dipilih, Keumamah dan REX Peunayong, dari persiapan sampai sidang. Tiap penelitian punya bagan waktu, kalender, agenda dan daftar alat yang bisa dicentang, serta satu alat bantu lapangan. Nyaman dibuka di HP maupun laptop.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -138,14 +138,37 @@ section>h2{margin:8px 0 12px}
   .route .pt{margin:0}
   .fields{grid-template-columns:1fr 1fr}
 }
+
+/* pilihan penelitian */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.proj a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink2);text-decoration:none;background:none;transition:background-color .15s}
+.proj a:hover{background:var(--raised)}
+.proj a b{display:block;font-weight:600;font-size:15px}
+.proj a span{display:block;font-size:13px;color:var(--muted)}
+.proj a[aria-current="true"]{background:var(--card);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink)}
+.proj+.card.now{margin-top:12px}
+[data-p][hidden]{display:none}
+.fields.three{grid-template-columns:2fr 1fr 1fr}
+.fields select{width:100%;font:500 15px var(--sans);height:46px;padding:0 10px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink)}
+table{border-collapse:collapse;margin-top:12px;font-size:14px}
+td{padding:6px 24px 6px 0;border-top:1px solid var(--line)}
+@media (max-width:700px){
+  .proj a{padding:10px 12px} .proj a b{font-size:14px} .proj a span{font-size:12px}
+  .fields.three{grid-template-columns:1fr 1fr} .fields.three label:first-child{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Penelitian keumamah</h1>
-  <p>Sebaran asap produksi di sekitar hunian, 3 unit, sampai sidang Juni 2027</p>
+  <h1>Timeline penelitian</h1>
+  <p id="sub"></p>
 </header>
+
+<div class="proj" aria-label="Pilih penelitian">
+  <a id="p-km" href="#bagan"><b>Keumamah</b><span></span></a>
+  <a id="p-rx" href="#rex-bagan"><b>REX Peunayong</b><span></span></a>
+</div>
 
 <div class="card now">
   <div class="next">
@@ -156,7 +179,7 @@ section>h2{margin:8px 0 12px}
 </div>
 
 <nav aria-label="Tampilan">
-  <a href="#bagan">Bagan</a><a href="#kalender">Kalender</a><a href="#agenda">Agenda</a><a href="#alat">Alat</a><a href="#angin">Angin</a>
+  <a data-t="bagan">Bagan</a><a data-t="kalender">Kalender</a><a data-t="agenda">Agenda</a><a data-t="alat">Alat</a><a data-t="khusus"></a>
 </nav>
 
 <section id="bagan">
@@ -167,12 +190,20 @@ section>h2{margin:8px 0 12px}
   </div>
   <div class="card note">
     <h3>Jangan sampai terlewat</h3>
-    <ol>
+    <ol data-p="km">
       <li><b>Senin Unit A, Rabu Unit B, Jumat Unit C.</b> Tiap unit sekali seminggu selama 3 minggu, diulang di putaran 2.</li>
       <li><b>Alat lengkap paling lambat 6 Januari.</b> Putaran 1 harus selesai sebelum Ramadan (perkiraan mulai 8 Februari).</li>
       <li><b>Lisensi bawaan ANSYS Student berlaku sampai 31 Maret 2027, batas 1 juta sel.</b> Simulasi utama jatuh April sampai Mei, jadi cek perpanjangannya di Maret.</li>
       <li><b>Anemometer genggam umumnya hanya membaca kecepatan.</b> Bawa kompas dan pita penunjuk angin.</li>
       <li><b>Tanggal kunjungan mengikuti jadwal produksi.</b> Konfirmasi ke pemilik, lalu geser bila perlu.</li>
+    </ol>
+    <ol data-p="rx">
+      <li><b>Lapangan baru mulai setelah KKN.</b> Jendela sebelum Ramadan cuma sekitar 3 minggu, jadi kalau surat izin bisa diurus online atau dititip selama KKN, urus duluan.</li>
+      <li><b>Izin pengelola dulu.</b> Pengelolanya swasta, wawancara baru boleh setelah ada izin, dan jangan menyentuh urusan keuangan atau bisnis.</li>
+      <li><b>Kalau belum lengkap sampai 6 Februari, sisanya dilanjut setelah Lebaran.</b> Tabel 3.1 proposal memberi waktu pengumpulan data sampai April.</li>
+      <li><b>Lapangan hari Selasa, Kamis, Sabtu.</b> Tanggalnya tidak ada yang sama dengan hari lapangan Keumamah, jadi bisa saling menemani.</li>
+      <li><b>Responden minimal 17 tahun, bukan pedagang atau pekerja REX.</b> Sebar di hari kerja, akhir pekan, jam sepi, dan jam ramai.</li>
+      <li><b>Catat acara khusus dan perubahan penataan.</b> Keduanya memengaruhi hasil observasi.</li>
     </ol>
   </div>
 </section>
@@ -182,7 +213,7 @@ section>h2{margin:8px 0 12px}
   <div class="legend" id="legend2"></div>
   <p class="meta" id="calNote">Kotak penuh berarti ke lapangan atau bimbingan. Angka merah berarti libur. Ketuk tanggal berwarna untuk rinciannya.</p>
   <div class="cals" id="cals"></div>
-  <div class="card" id="detail" aria-live="polite">Ketuk tanggal berwarna untuk melihat kegiatannya</div>
+  <div class="card" id="detail" aria-live="polite"></div>
 </section>
 
 <section id="agenda">
@@ -196,36 +227,70 @@ section>h2{margin:8px 0 12px}
   <div class="card group" id="tools"></div>
 </section>
 
-<section id="angin">
-  <h2>Satu sesi angin, sekitar 46 menit</h2>
-  <div class="card">
-    <ol class="route">
-      <li><span class="pt">P1</span><div><h3>Acuan</h3><p>Sisi datang angin, 10 menit, catat tiap menit</p></div></li>
-      <li><span class="pt">P2</span><div><h3>Ruang antara</h3><p>10 menit sambil rekam video arah asap</p></div></li>
-      <li><span class="pt">P3</span><div><h3>Depan bukaan hunian</h3><p>10 menit</p></div></li>
-      <li><span class="pt">P1</span><div><h3>Kembali ke acuan</h3><p>10 menit untuk cek kestabilan</p></div></li>
-    </ol>
-    <p class="meta">Tinggi alat 1,5 m di semua titik. Pindah antar titik maksimal 2 menit. Ukur saat unit berproduksi dan tidak hujan lebat.</p>
-  </div>
-  <div class="card note">
-    <h3>Cek sesi di lapangan</h3>
-    <div class="fields">
-      <label>P1 awal (m/s)<input id="v1" inputmode="decimal"></label>
-      <label>P1 akhir (m/s)<input id="v2" inputmode="decimal"></label>
-      <label>Arah awal (°)<input id="d1" inputmode="numeric"></label>
-      <label>Arah akhir (°)<input id="d2" inputmode="numeric"></label>
+<section id="khusus">
+  <div data-p="km">
+    <h2>Satu sesi angin, sekitar 46 menit</h2>
+    <div class="card">
+      <ol class="route">
+        <li><span class="pt">P1</span><div><h3>Acuan</h3><p>Sisi datang angin, 10 menit, catat tiap menit</p></div></li>
+        <li><span class="pt">P2</span><div><h3>Ruang antara</h3><p>10 menit sambil rekam video arah asap</p></div></li>
+        <li><span class="pt">P3</span><div><h3>Depan bukaan hunian</h3><p>10 menit</p></div></li>
+        <li><span class="pt">P1</span><div><h3>Kembali ke acuan</h3><p>10 menit untuk cek kestabilan</p></div></li>
+      </ol>
+      <p class="meta">Tinggi alat 1,5 m di semua titik. Pindah antar titik maksimal 2 menit. Ukur saat unit berproduksi dan tidak hujan lebat.</p>
     </div>
-    <div id="verdict" aria-live="polite">Isi keempat angka</div>
-    <p class="meta">Sesi diterima bila kecepatan P1 berubah paling banyak 20% dan arah bergeser paling banyak 30°</p>
+    <div class="card note">
+      <h3>Cek sesi di lapangan</h3>
+      <div class="fields">
+        <label>P1 awal (m/s)<input id="v1" inputmode="decimal"></label>
+        <label>P1 akhir (m/s)<input id="v2" inputmode="decimal"></label>
+        <label>Arah awal (°)<input id="d1" inputmode="numeric"></label>
+        <label>Arah akhir (°)<input id="d2" inputmode="numeric"></label>
+      </div>
+      <div id="verdict" aria-live="polite">Isi keempat angka</div>
+      <p class="meta">Sesi diterima bila kecepatan P1 berubah paling banyak 20% dan arah bergeser paling banyak 30°</p>
+    </div>
+    <div class="card note">
+      <h3>Isi 3 kunjungan tiap unit, putaran 1</h3>
+      <ol>
+        <li>Minta persetujuan (Lampiran 7), ukur seluruh ruang (Lampiran 2), foto 4 sisi, sesi angin</li>
+        <li>Verifikasi ukuran, sesi angin, wawancara pemilik (Lampiran 1)</li>
+        <li>Sesi angin, wawancara penghuni (Lampiran 6)</li>
+      </ol>
+      <p><b>Putaran 2 (22 Maret sampai 9 April):</b> 3 kunjungan lagi tiap unit, sesi angin dan video. Di kunjungan pertama, cek dulu apakah bangunan berubah.</p>
+    </div>
   </div>
-  <div class="card note">
-    <h3>Isi 3 kunjungan tiap unit, putaran 1</h3>
-    <ol>
-      <li>Minta persetujuan (Lampiran 7), ukur seluruh ruang (Lampiran 2), foto 4 sisi, sesi angin</li>
-      <li>Verifikasi ukuran, sesi angin, wawancara pemilik (Lampiran 1)</li>
-      <li>Sesi angin, wawancara penghuni (Lampiran 6)</li>
-    </ol>
-    <p><b>Putaran 2 (22 Maret sampai 9 April):</b> 3 kunjungan lagi tiap unit, sesi angin dan video. Di kunjungan pertama, cek dulu apakah bangunan berubah.</p>
+  <div data-p="rx">
+    <h2>Penilaian kesesuaian elemen</h2>
+    <div class="card">
+      <div class="fields three">
+        <label>Elemen<select id="el"><option value="4">Layout (4 indikator)</option><option value="4">Pengaturan furnitur (4 indikator)</option><option value="5">Sirkulasi dan aksesibilitas (5 indikator)</option><option value="3">Bentuk dan ukuran ruang (3 indikator)</option></select></label>
+        <label>Indikator memenuhi<input id="ok" inputmode="numeric"></label>
+        <label>Skor kuesioner<input id="skor" inputmode="decimal"></label>
+      </div>
+      <div id="nilai" aria-live="polite">Isi jumlah indikator dan skor rata-rata</div>
+      <p class="meta">Sesuai bila lebih dari separuh indikator memenuhi kriteria dan skor 3,41 ke atas. Sebagian sesuai bila hanya satu yang terpenuhi.</p>
+    </div>
+    <div class="card note">
+      <h3>Kategori skor rata-rata (Tabel 3.3)</h3>
+      <table>
+        <tr><td class="mono">1,00 – 1,80</td><td>Sangat tidak sesuai</td></tr>
+        <tr><td class="mono">1,81 – 2,60</td><td>Tidak sesuai</td></tr>
+        <tr><td class="mono">2,61 – 3,40</td><td>Netral</td></tr>
+        <tr><td class="mono">3,41 – 4,20</td><td>Sesuai</td></tr>
+        <tr><td class="mono">4,21 – 5,00</td><td>Sangat sesuai</td></tr>
+      </table>
+    </div>
+    <div class="card note">
+      <h3>Lima teknik data</h3>
+      <ol>
+        <li>Observasi dan peta zona, alur, titik padat, furnitur (Lampiran 2)</li>
+        <li>Pengukuran dimensi pada jalur, tangga, meja, kursi, etalase, area makan (Lampiran 2)</li>
+        <li>Kuesioner 16 pernyataan untuk 100 pengunjung (Lampiran 3)</li>
+        <li>Wawancara pedagang dan 1 sampai 2 pengelola sampai jawaban jenuh (Lampiran 1)</li>
+        <li>Dokumentasi foto, video, dan denah</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -233,7 +298,8 @@ section>h2{margin:8px 0 12px}
 </div>
 
 <script>
-const K={prep:["Persiapan","--work"],A:["Unit A","--a"],B:["Unit B","--b"],C:["Unit C","--c"],res:["Jeda","--work"],studio:["Studio dan model","--work"],sim:["Simulasi","--work"],write:["Olah dan tulis","--work"],sem:["Seminar dan sidang","--sem"],bim:["Bimbingan","--accent"]};
+/* ---------- Keumamah ---------- */
+const KM=(()=>{
 /* tiap baris: nama, jenis, lalu satu atau beberapa rentang */
 const G=[
 ["Bimbingan","bim",["2026-12-28"],["2027-01-19"],["2027-02-02"],["2027-03-02"],["2027-04-13"],["2027-05-04"],["2027-05-25"],["2027-06-08"],["2027-06-22"]],
@@ -315,90 +381,213 @@ const T=[
 ["ansys","ANSYS terpasang di komputer yang dipakai","Cek versi, batas sel, masa berlaku lisensi","5 Feb"]];
 
 const RED=["2026-12-25","2027-01-01","2027-01-05","2027-02-05","2027-02-06","2027-03-08","2027-03-09","2027-03-10","2027-03-11","2027-03-12","2027-03-15","2027-03-25","2027-03-26","2027-05-01","2027-05-06","2027-05-17","2027-05-18","2027-05-19","2027-05-20","2027-06-01","2027-06-06"];
+return {G,E,T,RED};
+})();
+
+/* ---------- REX Peunayong ---------- */
+const RX=(()=>{
+const G=[
+["Bimbingan","bim",["2027-01-14"],["2027-01-20"],["2027-02-10"],["2027-03-03"],["2027-04-14"],["2027-05-05"],["2027-05-26"],["2027-06-09"],["2027-06-23"]],
+["KKN 28 hari","kkn",["2026-12-16","2027-01-12"]],
+["Izin pengelola, surat, instrumen","prep",["2027-01-14","2027-01-15"]],
+["Sketsa denah dasar","obs",["2027-01-16"]],
+["Observasi 8 waktu","obs",["2027-01-19"],["2027-01-21"],["2027-01-23"],["2027-01-30"]],
+["Pengukuran dimensi","obs",["2027-01-19"],["2027-01-21"],["2027-01-28"]],
+["Kuesioner 100 pengunjung","kue",["2027-01-19"],["2027-01-23"],["2027-01-26"],["2027-01-28"],["2027-01-30"],["2027-02-02"],["2027-02-04"]],
+["Wawancara","waw",["2027-01-21"],["2027-01-26"],["2027-01-28"],["2027-02-02"],["2027-02-04"]],
+["Cadangan lapangan","obs",["2027-02-06"]],
+["Rekap, transkrip, denah","studio",["2027-02-08","2027-02-19"]],
+["Jeda","res",["2027-02-22","2027-02-26"]],
+["Statistik kuesioner","sim",["2027-03-01","2027-03-05"]],
+["Libur Idul Fitri dan UTS","res",["2027-03-08","2027-03-19"]],
+["Cek ulang lapangan","obs",["2027-03-23"],["2027-03-30"]],
+["Peta dan koding wawancara","studio",["2027-03-22","2027-04-09"]],
+["Ukuran lawan kriteria","sim",["2027-04-12","2027-04-16"]],
+["Triangulasi dan penilaian","sim",["2027-04-19","2027-04-23"]],
+["Jeda","res",["2027-04-26","2027-04-30"]],
+["Rekomendasi dan layout plan","studio",["2027-05-03","2027-05-14"]],
+["Jeda (Idul Adha, Waisak)","res",["2027-05-17","2027-05-21"]],
+["Susun data dan tulis (2 minggu)","write",["2027-05-24","2027-06-04"]],
+["Revisi draf dan daftar seminar","write",["2027-06-07","2027-06-11"]],
+["Seminar hasil (target)","sem",["2027-06-14","2027-06-18"]],
+["Revisi dan sidang","sem",["2027-06-21","2027-06-30"]]];
+const E=[];
+const one=(d,k,f,t,r)=>E.push({s:d,e:d,k,f,t,r});
+const span=(s,e,k,t,r)=>E.push({s,e,k,f:false,t,r});
+E.push({s:"2026-12-16",e:"2027-01-12",k:"kkn",f:false,all:true,t:"KKN 28 hari, belum ambil data. Lapangan REX mulai 14 Januari",r:"KKN selesai"});
+one("2027-01-14","prep",true,"Pagi: bimbingan (surat izin, instrumen). Siang: datangi pengelola REX, minta izin penelitian dan gambar perencanaan","Surat diajukan, kontak pengelola, gambar diminta");
+one("2027-01-16","obs",true,"Sketsa denah dasar lantai 1 dan 2, tandai titik ukur, coba kuesioner ke 5 orang (saran, di luar proposal)","Denah dasar dan daftar titik ukur");
+one("2027-01-19","obs",true,"Observasi hari kerja pagi dan siang, ukur area pejalan kaki sisi bangunan dan kedua tangga, kuesioner 10 pengunjung","Peta zona dan alur, ukuran tangga, 10 responden");
+one("2027-01-21","waw",true,"Observasi hari kerja sore dan malam, ukur lorong, jalur utama, meja, kursi, wawancara 3 pedagang","Kepadatan puncak hari kerja, 3 pedagang");
+one("2027-01-23","kue",true,"Observasi akhir pekan pagi dan siang, kuesioner 20 pengunjung","30 responden");
+one("2027-01-26","waw",true,"Kuesioner 15 pengunjung, wawancara 3 pedagang","45 responden, 6 pedagang");
+one("2027-01-28","waw",true,"Ukur etalase, ruang kerja lapak, dan area makan, wawancara 3 pedagang, kuesioner 10 pengunjung","Tabel ukur lapak, 55 responden, 9 pedagang");
+one("2027-01-30","kue",true,"Observasi akhir pekan sore dan malam, kuesioner 20 pengunjung","75 responden, 8 waktu observasi lengkap");
+one("2027-02-02","waw",true,"Kuesioner 15 pengunjung, wawancara 3 pedagang","90 responden, 12 pedagang");
+one("2027-02-04","waw",true,"Kuesioner 10 pengunjung, wawancara pengelola, foto titik temuan dan tandai di denah","100 responden, dokumentasi lengkap");
+one("2027-02-06","obs",true,"Cadangan: kejar yang tertunda, tambah pedagang bila jawaban belum jenuh","Data utama lengkap sebelum Ramadan");
+span("2027-02-08","2027-02-19","studio","Rekap kuesioner, tulis ulang rekaman wawancara, gambar denah berukuran","Tabel rekap, transkrip, denah 2 lantai");
+span("2027-02-22","2027-02-26","res","Jeda","Istirahat");
+span("2027-03-01","2027-03-05","sim","Statistik deskriptif: persentase dan rata-rata 16 butir, skor 4 elemen","Skor tiap elemen");
+span("2027-03-08","2027-03-19","res","Libur Idul Fitri lalu UTS","Istirahat");
+span("2027-03-22","2027-04-09","studio","Buat peta zona, alur, titik padat, furnitur, dan koding wawancara menurut 4 elemen","4 peta dan tabel tema");
+one("2027-03-23","obs",true,"Cek ulang ukuran yang kurang dan perubahan penataan setelah Lebaran","Ukuran terverifikasi");
+one("2027-03-30","obs",true,"Wawancara susulan bila perlu, cari penyebab temuan yang berbeda antar data","Penyebab temuan jelas");
+span("2027-04-12","2027-04-16","sim","Bandingkan hasil ukur dengan kriteria Tabel 2.1, tandai Ya atau Tidak","Tabel kriteria lengkap");
+span("2027-04-19","2027-04-23","sim","Triangulasi dan penilaian 4 elemen (Tabel 3.4)","Sesuai, sebagian sesuai, atau tidak sesuai");
+span("2027-04-26","2027-04-30","res","Jeda","Istirahat");
+span("2027-05-03","2027-05-14","studio","Susun rekomendasi dan tandai titiknya pada layout plan (UAS 10-15 Mei)","Layout plan rekomendasi");
+span("2027-05-17","2027-05-21","res","Jeda: libur Idul Adha dan Waisak","Istirahat");
+span("2027-05-24","2027-06-04","write","Susun data dua minggu dengan bantuan AI: tabel, peta, Bab IV dan V","Draf terkirim 4 Juni");
+span("2027-06-07","2027-06-11","write","Revisi dari pembimbing, daftar seminar hasil","Disetujui maju");
+span("2027-06-14","2027-06-18","sem","Seminar hasil","Seminar hasil terlaksana");
+span("2027-06-21","2027-06-25","sem","Revisi seminar hasil","Naskah sidang siap");
+span("2027-06-28","2027-06-30","sem","Sidang","Sidang selesai");
+[["2027-01-20","denah dasar dan data minggu pertama"],["2027-02-10","data lapangan lengkap"],["2027-03-03","skor kuesioner"],["2027-04-14","peta dan tema wawancara"],["2027-05-05","penilaian 4 elemen"],["2027-05-26","rekomendasi"],["2027-06-09","revisi draf sebelum seminar"],["2027-06-23","revisi seminar hasil"]].forEach(([d,t])=>one(d,"bim",false,"Bimbingan: "+t,"Catatan dosen"));
+E.sort((a,b)=>a.s.localeCompare(b.s));
+const T=[
+["izin","Surat izin penelitian dari fakultas","Ajukan paling lambat 14 Jan","15 Jan"],
+["pengelola","Izin tertulis atau lisan dari pengelola REX","Sekalian minta gambar perencanaan","15 Jan"],
+["lembar","Lampiran 2: lembar observasi dan ukur","Rangkap untuk tiap hari observasi","15 Jan"],
+["kuesioner","Lampiran 3: kuesioner 110 lembar, papan jalan, pulpen","100 responden dan cadangan","15 Jan"],
+["pedoman","Lampiran 1: pedoman wawancara, 20 rangkap","Pedagang dan pengelola","15 Jan"],
+["meteran","Meteran 30–50 m dan meteran 5 m","Pinjam lab atau beli","15 Jan"],
+["laser","Laser distance meter (opsional)","Memudahkan ukur area makan","15 Jan"],
+["spidol","Spidol atau pulpen 3 warna","Untuk zona, alur, dan titik silang di denah","15 Jan"],
+["rekam","HP perekam, kamera, power bank","Minta izin sebelum merekam","15 Jan"],
+["teman","Satu teman pendamping","Pegang meteran dan bantu hitung pengunjung","15 Jan"],
+["backup","Drive atau flashdisk cadangan","Backup tiap selesai dari lapangan","15 Jan"],
+["denah","Denah dasar lantai 1 dan 2 dicetak","Digambar dari sketsa 16 Jan","18 Jan"]];
+return {G,E,T};
+})();
+
+/* ---------- tampilan ---------- */
+const WORK="--work";
+const BASE={prep:["Persiapan",WORK],res:["Jeda",WORK],studio:["Studio dan model",WORK],sim:["Simulasi",WORK],write:["Olah dan tulis",WORK],sem:["Seminar dan sidang","--sem"],bim:["Bimbingan","--accent"]};
+const P={
+ km:{...KM,pre:"",ids:"",third:["angin","Angin"],sub:"Sebaran asap produksi keumamah di sekitar hunian, 3 unit, sampai sidang Juni 2027",
+  K:{...BASE,A:["Unit A","--a"],B:["Unit B","--b"],C:["Unit C","--c"]},
+  leg:[["Unit A","--a"],["Unit B","--b"],["Unit C","--c"],["Bimbingan","--accent"],["Studio, simulasi, tulis",WORK]],
+  phase:{1:"Persiapan",2:"Putaran 1, ukur di lapangan",7:"Pemodelan",11:"Putaran 2, ukur lagi",15:"Simulasi",20:"Tulis dan ujian"}},
+ rx:{...RX,pre:"rex-",ids:"r-",third:["nilai","Nilai"],sub:"Evaluasi fungsional REX Peunayong pasca revitalisasi, sampai sidang Juni 2027",
+  K:{...BASE,studio:["Studio dan peta",WORK],sim:["Olah data",WORK],kkn:["KKN",WORK],obs:["Observasi dan ukur","--a"],kue:["Kuesioner","--b"],waw:["Wawancara","--c"]},
+  leg:[["KKN",WORK,"res"],["Observasi dan ukur","--a"],["Kuesioner","--b"],["Wawancara","--c"],["Bimbingan","--accent"],["Studio, olah, tulis",WORK]],
+  phase:{1:"KKN dan persiapan",3:"Data lapangan, sebelum Ramadan",9:"Olah data",18:"Rekomendasi, tulis, ujian"}}
+};
+const RED=KM.RED;
 const $=id=>document.getElementById(id);
 const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmt=(s,o)=>D(s).toLocaleDateString("id-ID",o||{weekday:"short",day:"numeric",month:"short"});
 const short=s=>fmt(s,{day:"numeric",month:"short"});
+const mon=s=>fmt(s,{month:"short"});
 const range=e=>e.s===e.e?fmt(e.s):short(e.s)+" – "+short(e.e);
-const col=k=>"var("+K[k][1]+")";
 const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const today=iso(new Date());
-
-/* sekarang */
-const cur=E.filter(e=>e.s<=today&&e.e>=today);
-const next=cur.find(e=>e.f)||cur[0]||E.find(e=>e.s>today);
-if(next){
- const n=days(today,next.s);
- $("nowDate").textContent=short(next.s);
- $("nowIn").textContent=n<=0?(next.s===next.e?"Hari ini":"Sedang jalan"):n===1?"Besok":n+" hari lagi";
- next.t.split(/(?<=\.) (?=Siang:)/).forEach(t=>{const s=document.createElement("span");s.textContent=t;$("nowTitle").append(s)});
- $("nowRes").textContent="Hasil: "+next.r;
-}else{$("nowTitle").textContent="Semua agenda sudah lewat"}
-$("count").textContent=Math.max(0,days(today,"2027-06-14"));
-
-/* legenda */
-const LEG=[["Unit A","--a"],["Unit B","--b"],["Unit C","--c"],["Bimbingan","--accent"],["Studio, simulasi, tulis","--work"],["Jeda dan libur","--work","res"],["Seminar dan sidang","--sem"]];
-const legend=list=>list.map(([n,v,c])=>'<span><i class="'+(c||"")+'" style="--k:var('+v+')"></i>'+n+'</span>').join("");
-$("legend").innerHTML=legend(LEG);
-$("legend2").innerHTML=legend([...LEG,["Perkiraan Ramadan","--b","ram"]]);
-
-/* bagan */
-const t0=D("2026-12-21"),t1=D("2027-07-05"),pos=d=>(d-t0)/(t1-t0)*100;
-const MONTHS=["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06"].map(m=>m+"-01");
-const grid=MONTHS.map(m=>'<i class="gl" style="left:'+pos(D(m))+'%"></i>').join("");
-const now=pos(D(today)),line=now>=0&&now<=100?'<i class="today" style="left:'+now+'%"></i>':"";
-const PHASE={1:"Persiapan",2:"Putaran 1, ukur di lapangan",7:"Pemodelan",11:"Putaran 2, ukur lagi",15:"Simulasi",20:"Tulis dan ujian"};
-const mon=s=>fmt(s,{month:"short"});
-function when(k,seg){
- if(k==="bim")return seg.length+" kali";
- if(seg.length>1){return seg.map(([s],i)=>D(s).getDate()+(i===seg.length-1||mon(seg[i+1][0])!==mon(s)?" "+mon(s):"")).join(", ")}
- const [s,e=s]=seg[0];
- return mon(s)===mon(e)?D(s).getDate()+"–"+short(e):short(s)+" – "+short(e);
-}
-let h='<div class="g-row g-head"><div class="g-name"></div><div class="months">'+MONTHS.map(m=>'<span style="left:'+pos(D(m))+'%">'+mon(m)+'</span>').join("")+'</div></div>';
-G.forEach(([n,k,...seg],i)=>{
- if(PHASE[i])h+='<div class="phase">'+PHASE[i]+'</div>';
- const bars=seg.map(([s,e=s])=>{const end=D(e);end.setDate(end.getDate()+1);
-  return '<div class="bar '+(k==="res"?"res":"")+'" style="--k:'+col(k)+';left:'+pos(D(s))+'%;width:'+(pos(end)-pos(D(s)))+'%" title="'+range({s,e})+'"></div>'}).join("");
- h+='<div class="g-row"><div class="g-name"><span>'+n.replace(/^(Putaran \d |Persiapan: i)/,m=>m[1]==="e"?"I":"")+'</span><small>'+when(k,seg)+'</small></div><div class="track">'+grid+line+bars+'</div></div>'});
-$("gantt").innerHTML=h;
-
-/* kalender */
-const byDay={};
-E.forEach(e=>{for(let d=D(e.s);d<=D(e.e);d.setDate(d.getDate()+1)){if(e.s!==e.e&&(d.getDay()===0||d.getDay()===6))continue;(byDay[iso(d)]||=[]).push(e)}});
-const main=a=>a&&(a.find(e=>e.f)||a.find(e=>e.k==="bim")||a[0]);
-let c="";
-for(let i=0;i<7;i++){
- const first=new Date(2026,11+i,1),len=new Date(2026,12+i,0).getDate();
- c+='<div class="card"><h3>'+first.toLocaleDateString("id-ID",{month:"long",year:"numeric"})+'</h3><div class="month">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>"<i>"+x+"</i>").join("")+"<span></span>".repeat((first.getDay()+6)%7);
- for(let n=1;n<=len;n++){
-  const d=new Date(first.getFullYear(),first.getMonth(),n),s=iso(d),e=main(byDay[s]);
-  const cls=["day",e&&"ev",e&&e.k==="res"&&"res",e&&(e.f||e.k==="bim")&&"visit",(RED.includes(s)||d.getDay()===0)&&"red",s===today&&"tod",s>="2027-02-08"&&s<="2027-03-09"&&"ram"].filter(Boolean).join(" ");
-  c+='<button type="button" class="'+cls+'" data-d="'+s+'"'+(e?' style="--k:'+col(e.k)+'" aria-label="'+fmt(s)+": "+e.t+'"':" disabled")+'>'+n+'</button>';
- }
- c+="</div></div>";
-}
-$("cals").innerHTML=c;
-$("cals").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const all=byDay[b.dataset.d];if(!all)return;
- $("detail").innerHTML='<span class="meta">'+fmt(b.dataset.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</span>'+all.map(x=>'<h3>'+x.t+'</h3><span class="meta">'+K[x.k][0]+' · Hasil: '+x.r+'</span>').join("")});
+const nextOf=p=>{const cur=p.E.filter(e=>e.s<=today&&e.e>=today);return cur.find(e=>e.f)||cur[0]||p.E.find(e=>e.s>today)};
 
 /* centang: tersimpan di perangkat, lalu disinkronkan lewat akun bila tersedia */
 const KEY="keumamah-timeline-v1";
 let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}};
+
+let p=P.km,byDay={};
+const col=k=>"var("+p.K[k][1]+")";
+const t0=D("2026-12-21"),t1=D("2027-07-05"),pos=d=>(d-t0)/(t1-t0)*100;
+const MONTHS=["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06"].map(m=>m+"-01");
+const main=a=>a&&(a.find(e=>e.f)||a.find(e=>e.k==="bim")||a[0]);
+const legend=list=>list.map(([n,v,c])=>'<span><i class="'+(c||"")+'" style="--k:var('+v+')"></i>'+n+'</span>').join("");
+function when(k,seg){
+ if(k==="bim")return seg.length+" kali";
+ if(seg.length>1)return seg.map(([s],i)=>D(s).getDate()+(i===seg.length-1||mon(seg[i+1][0])!==mon(s)?" "+mon(s):"")).join(", ");
+ const [s,e=s]=seg[0];
+ if(s===e)return short(s);
+ return mon(s)===mon(e)?D(s).getDate()+"–"+short(e):short(s)+" – "+short(e);
+}
 const row=(id,k,d,t,s)=>'<label class="item'+(done[id]?" done":"")+'" style="--k:'+col(k)+'"><input type="checkbox" id="'+id+'"'+(done[id]?" checked":"")+'><span class="d">'+d+'</span><span class="t">'+t+'<small>'+s+'</small></span></label>';
-let l="",m="";
-E.forEach(e=>{const mm=fmt(e.s,{month:"long",year:"numeric"});if(mm!==m){if(m)l+="</div>";m=mm;l+='<div class="card group"><h3>'+mm+'</h3>'}l+=row("e-"+e.s+"-"+e.k,e.k,range(e),e.t,"Hasil: "+e.r)});
-$("list").innerHTML=l+"</div>";
-$("tools").innerHTML=T.map(t=>row("t-"+t[0],"prep",t[3],t[1],t[2])).join("");
-function progress(){const all=$("list").querySelectorAll("input"),n=[...all].filter(x=>x.checked).length;$("prog").textContent=n+" dari "+all.length+" kegiatan selesai";$("bar").style.width=n/all.length*100+"%"}
+function progress(){const all=$("list").querySelectorAll("input"),n=[...all].filter(x=>x.checked).length;$("prog").textContent=n+" dari "+all.length+" kegiatan selesai";$("bar").style.width=(all.length?n/all.length*100:0)+"%"}
+
+function render(key){
+ p=P[key];
+ document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==key);
+ $("sub").textContent=p.sub;
+
+ const next=nextOf(p);
+ $("nowTitle").textContent="";
+ if(next){
+  const n=days(today,next.s);
+  $("nowDate").textContent=short(next.s);
+  $("nowIn").textContent=n<=0?(next.s===next.e?"Hari ini":"sampai "+short(next.e)):n===1?"Besok":n+" hari lagi";
+  next.t.split(/(?<=\.) (?=Siang:)/).forEach(t=>{const s=document.createElement("span");s.textContent=t;$("nowTitle").append(s)});
+  $("nowRes").textContent="Hasil: "+next.r;
+ }else{$("nowDate").textContent="";$("nowIn").textContent="";$("nowTitle").textContent="Semua agenda sudah lewat";$("nowRes").textContent=""}
+
+ const LEG=[...p.leg,["Jeda dan libur",WORK,"res"],["Seminar dan sidang","--sem"]];
+ $("legend").innerHTML=legend(LEG);
+ $("legend2").innerHTML=legend([...LEG,["Perkiraan Ramadan","--b","ram"]]);
+
+ const grid=MONTHS.map(m=>'<i class="gl" style="left:'+pos(D(m))+'%"></i>').join("");
+ const now=pos(D(today)),line=now>=0&&now<=100?'<i class="today" style="left:'+now+'%"></i>':"";
+ let h='<div class="g-row g-head"><div class="g-name"></div><div class="months">'+MONTHS.map(m=>'<span style="left:'+pos(D(m))+'%">'+mon(m)+'</span>').join("")+'</div></div>';
+ p.G.forEach(([n,k,...seg],i)=>{
+  if(p.phase[i])h+='<div class="phase">'+p.phase[i]+'</div>';
+  const bars=seg.map(([s,e=s])=>{const end=D(e);end.setDate(end.getDate()+1);
+   const x=Math.max(0,pos(D(s)));
+   return '<div class="bar '+(k==="res"||k==="kkn"?"res":"")+'" style="--k:'+col(k)+';left:'+x+'%;width:'+(pos(end)-x)+'%" title="'+range({s,e})+'"></div>'}).join("");
+  const name=n.replace(/^(Putaran \d |Persiapan: i)/,m=>m[1]==="e"?"I":"");
+  h+='<div class="g-row"><div class="g-name"><span>'+name+'</span><small>'+when(k,seg)+'</small></div><div class="track">'+grid+line+bars+'</div></div>'});
+ $("gantt").innerHTML=h;
+
+ byDay={};
+ p.E.forEach(e=>{for(let d=D(e.s);d<=D(e.e);d.setDate(d.getDate()+1)){if(!e.all&&e.s!==e.e&&(d.getDay()===0||d.getDay()===6))continue;(byDay[iso(d)]||=[]).push(e)}});
+ let c="";
+ for(let i=0;i<7;i++){
+  const first=new Date(2026,11+i,1),len=new Date(2026,12+i,0).getDate();
+  c+='<div class="card"><h3>'+first.toLocaleDateString("id-ID",{month:"long",year:"numeric"})+'</h3><div class="month">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>"<i>"+x+"</i>").join("")+"<span></span>".repeat((first.getDay()+6)%7);
+  for(let n=1;n<=len;n++){
+   const d=new Date(first.getFullYear(),first.getMonth(),n),s=iso(d),e=main(byDay[s]);
+   const cls=["day",e&&"ev",e&&(e.k==="res"||e.k==="kkn")&&"res",e&&(e.f||e.k==="bim")&&"visit",(RED.includes(s)||d.getDay()===0)&&"red",s===today&&"tod",s>="2027-02-08"&&s<="2027-03-09"&&"ram"].filter(Boolean).join(" ");
+   c+='<button type="button" class="'+cls+'" data-d="'+s+'"'+(e?' style="--k:'+col(e.k)+'" aria-label="'+fmt(s)+": "+e.t+'"':" disabled")+'>'+n+'</button>';
+  }
+  c+="</div></div>";
+ }
+ $("cals").innerHTML=c;
+ $("detail").textContent="Ketuk tanggal berwarna untuk melihat kegiatannya";
+
+ let l="",m="";
+ p.E.forEach(e=>{const mm=fmt(e.s,{month:"long",year:"numeric"});if(mm!==m){if(m)l+="</div>";m=mm;l+='<div class="card group"><h3>'+mm+'</h3>'}l+=row(p.ids+"e-"+e.s+"-"+e.k,e.k,range(e),e.t,"Hasil: "+e.r)});
+ $("list").innerHTML=l+"</div>";
+ $("tools").innerHTML=p.T.map(t=>row(p.ids+"t-"+t[0],"prep",t[3],t[1],t[2])).join("");
+ progress();
+}
+$("cals").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const all=byDay[b.dataset.d];if(!all)return;
+ $("detail").innerHTML='<span class="meta">'+fmt(b.dataset.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</span>'+all.map(x=>'<h3>'+x.t+'</h3><span class="meta">'+p.K[x.k][0]+' · Hasil: '+x.r+'</span>').join("")});
+
+$("count").textContent=Math.max(0,days(today,"2027-06-14"));
+for(const [id,key] of [["p-km","km"],["p-rx","rx"]]){const n=nextOf(P[key]);$(id).querySelector("span").textContent=!n?"Selesai":n.s<today?"Sedang jalan sampai "+short(n.e):"Berikutnya "+short(n.s)}
+
+/* pilihan penelitian dan tab, diatur dari alamat */
+function route(){
+ const h=location.hash.slice(1),key=h.startsWith("rex-")?"rx":"km";
+ let tab=h.replace(/^rex-/,"");
+ if(tab==="angin"||tab==="nilai")tab="khusus";
+ if(!["bagan","kalender","agenda","alat","khusus"].includes(tab))tab="bagan";
+ if(shown!==key){render(key);shown=key}
+ ["bagan","kalender","agenda","alat","khusus"].forEach(t=>$(t).hidden=t!==tab);
+ const slug=(k,t)=>"#"+P[k].pre+(t==="khusus"?P[k].third[0]:t);
+ document.querySelectorAll("nav a").forEach(a=>{const t=a.dataset.t;a.href=slug(key,t);if(t==="khusus")a.textContent=p.third[1];a.setAttribute("aria-current",t===tab)});
+ $("p-km").href=slug("km",tab);$("p-rx").href=slug("rx",tab);
+ $("p-km").setAttribute("aria-current",key==="km");$("p-rx").setAttribute("aria-current",key==="rx");
+}
+let shown="";
+addEventListener("hashchange",route);route();
+
+/* centang dan sinkron */
 function paint(id){const x=$(id);if(!x||x.type!=="checkbox")return;x.checked=!!done[id];x.closest(".item").classList.toggle("done",x.checked)}
 let store=null,synced=false;const queue={},early=new Set();
 const say=t=>$("sync").textContent=t;
 function push(id){queue[id]=(queue[id]||Promise.resolve()).then(()=>store.doc(id).set({done:!!done[id]})).catch(()=>say("Centang terakhir belum tersinkron, tersimpan di perangkat ini"))}
 document.addEventListener("change",ev=>{const x=ev.target;if(x.type!=="checkbox")return;done[x.id]=x.checked;paint(x.id);keep();progress();if(synced)push(x.id);else early.add(x.id)});
-progress();
 (async()=>{
  const db=await window.claude?.use?.("db");if(!db)return;
  store=db.collection("centang");
@@ -415,28 +604,32 @@ progress();
  },()=>say("Sinkron tidak tersedia, centang tersimpan di perangkat ini"));
 })();
 
-/* cek sesi */
-const F=["v1","v2","d1","d2"];
+/* cek sesi angin */
+const num=id=>parseFloat($(id).value.replace(",","."));
 function check(){
- const [a,b,x,y]=F.map(i=>parseFloat($(i).value.replace(",",".")));
- const v=$("verdict");
+ const [a,b,x,y]=["v1","v2","d1","d2"].map(num),v=$("verdict");
  if([a,b,x,y].some(isNaN)||a<=0){v.textContent="Isi keempat angka";v.style.color="";return}
  const dv=Math.abs(b-a)/a*100,diff=Math.abs(x-y)%360,dd=Math.min(diff,360-diff),ok=dv<=20+1e-9&&dd<=30;
  v.textContent=(ok?"Stabil, sesi diterima":"Anomali, ulang di hari lain")+" (kecepatan berubah "+dv.toFixed(0)+"%, arah "+dd.toFixed(0)+"°)";
  v.style.color=ok?"var(--ok)":"var(--bad)";
 }
-F.forEach(i=>$(i).addEventListener("input",check));
+/* penilaian elemen REX, Tabel 3.3 dan 3.4 */
+function judge(){
+ const n=+$("el").value,ok=num("ok"),s=num("skor"),v=$("nilai");
+ v.style.color="";
+ if(isNaN(ok)||isNaN(s)){v.textContent="Isi jumlah indikator dan skor rata-rata";return}
+ if(!Number.isInteger(ok)||ok<0||ok>n||s<1||s>5){v.textContent="Indikator 0 sampai "+n+", skor 1 sampai 5";return}
+ const r=Math.round(s*100)/100,kat=r<=1.8?"sangat tidak sesuai":r<=2.6?"tidak sesuai":r<=3.4?"netral":r<=4.2?"sesuai":"sangat sesuai";
+ const a=ok>n/2,b=r>=3.41;
+ v.textContent=(a&&b?"Sesuai":a||b?"Sebagian sesuai":"Tidak sesuai")+" (kondisi "+(a?"memenuhi":"tidak memenuhi")+", skor "+kat+")";
+ v.style.color=a&&b?"var(--ok)":a||b?"var(--b)":"var(--bad)";
+}
+const F=["v1","v2","d1","d2","el","ok","skor"];
+F.forEach(i=>$(i).addEventListener("input",i==="el"||i==="ok"||i==="skor"?judge:check));
 const hot=window.claude?.hot;
-hot?.snapshot(()=>({v:F.map(i=>$(i).value)}));
-const restore=d=>{d?.v?.forEach((x,i)=>$(F[i]).value=x);check()};
+hot?.snapshot(()=>({v:F.map(i=>[i,i==="el"?$(i).selectedIndex:$(i).value])}));
+const restore=d=>{d?.v?.forEach(([i,x])=>{if(i==="el")$(i).selectedIndex=x;else if($(i))$(i).value=x});check();judge()};
 hot?.ready?hot.ready(restore):restore(hot?.data);
-
-/* tab */
-const TABS=["bagan","kalender","agenda","alat","angin"];
-function show(){const h=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"bagan";
- TABS.forEach(t=>$(t).hidden=t!==h);
- document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+h))}
-addEventListener("hashchange",show);show();
 </script>
 </body>
 </html>
